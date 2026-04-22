@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#3a5a3e">
+    <title>جدول حفظ النّصاب</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="page-header">
+  <div class="header-deco">
+    <div class="header-icon">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <path d="M10 2 Q14 6 10 10 Q6 6 10 2Z" fill="rgba(255,255,255,0.9)"/>
+        <path d="M10 10 Q14 14 10 18 Q6 14 10 10Z" fill="rgba(255,255,255,0.6)"/>
+        <path d="M2 10 Q6 6 10 10 Q6 14 2 10Z" fill="rgba(255,255,255,0.7)"/>
+        <path d="M18 10 Q14 6 10 10 Q14 14 18 10Z" fill="rgba(255,255,255,0.9)"/>
+      </svg>
+    </div>
+    <div>
+      <div class="page-title">جدول متابعة حفظ النّصاب عن ظهر قلب</div>
+    </div>
+    <div class="header-icon">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <path d="M10 2 Q14 6 10 10 Q6 6 10 2Z" fill="rgba(255,255,255,0.9)"/>
+        <path d="M10 10 Q14 14 10 18 Q6 14 10 10Z" fill="rgba(255,255,255,0.6)"/>
+        <path d="M2 10 Q6 6 10 10 Q6 14 2 10Z" fill="rgba(255,255,255,0.7)"/>
+        <path d="M18 10 Q14 6 10 10 Q14 14 18 10Z" fill="rgba(255,255,255,0.9)"/>
+      </svg>
+    </div>
+  </div>
+  <div class="page-subtitle">اضغطي على المهمة لتحديد إنجازها ✨</div>
+  <svg class="vine" width="240" height="18" viewBox="0 0 240 18" fill="none">
+    <path d="M8 9 Q60 2 120 9 Q180 16 232 9" stroke="rgba(255,255,255,0.35)" stroke-width="1.5" fill="none"/>
+    <circle cx="8" cy="9" r="3" fill="rgba(255,255,255,0.4)"/>
+    <circle cx="120" cy="9" r="4" fill="rgba(255,255,255,0.5)"/>
+    <circle cx="232" cy="9" r="3" fill="rgba(255,255,255,0.4)"/>
+    <ellipse cx="50" cy="4" rx="7" ry="3.5" fill="rgba(255,255,255,0.2)" transform="rotate(-15 50 4)"/>
+    <ellipse cx="160" cy="14" rx="7" ry="3.5" fill="rgba(255,255,255,0.2)" transform="rotate(15 160 14)"/>
+    <ellipse cx="90" cy="4" rx="5" ry="2.5" fill="rgba(255,255,255,0.15)" transform="rotate(-10 90 4)"/>
+    <ellipse cx="200" cy="4" rx="5" ry="2.5" fill="rgba(255,255,255,0.15)" transform="rotate(10 200 4)"/>
+  </svg>
+</div>
+
+<div class="progress-wrap">
+  <span class="progress-label">إنجاز اليوم</span>
+  <div class="progress-bar-bg">
+    <div class="progress-bar-fill" id="progressFill"></div>
+  </div>
+  <span class="progress-count" id="progressCount">0 / 17</span>
+</div>
+
+<div class="week-nav">
+  <button class="week-btn" onclick="changeWeek(-1)">◀ السابق</button>
+  <span class="week-label" id="weekLabel">الأسبوع ١</span>
+  <button class="week-btn" onclick="changeWeek(1)">التالي ▶</button>
+  <button class="reset-btn" onclick="resetDay()">مسح</button>
+</div>
+
+<div class="day-tabs" id="dayTabs"></div>
+
+<div class="sections-wrap" id="sectionsWrap"></div>
+
+<div class="page-footer">
+  <svg width="160" height="14" viewBox="0 0 160 14" fill="none">
+    <path d="M6 7 Q40 2 80 7 Q120 12 154 7" stroke="#9dcb8e" stroke-width="1.2" fill="none"/>
+    <circle cx="6" cy="7" r="2.5" fill="#c5e8b0"/>
+    <circle cx="80" cy="7" r="3" fill="#9dcb8e"/>
+    <circle cx="154" cy="7" r="2.5" fill="#c5e8b0"/>
+    <ellipse cx="40" cy="3" rx="5" ry="2.5" fill="#d4edda" transform="rotate(-15 40 3)"/>
+    <ellipse cx="120" cy="11" rx="5" ry="2.5" fill="#d4edda" transform="rotate(15 120 11)"/>
+  </svg>
+</div>
+
+<div class="deco-side deco-right">
+  <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+    <path d="M4 2 Q11 0 18 2 L18 20 Q11 18 4 20 Z" stroke="#7ab87e" stroke-width="1.3" fill="none"/>
+    <line x1="11" y1="1" x2="11" y2="19" stroke="#c5e8b0" stroke-width="0.8"/>
+    <line x1="6" y1="7" x2="10" y2="7" stroke="#9dcb8e" stroke-width="0.7"/>
+    <line x1="6" y1="10" x2="10" y2="10" stroke="#c5e8b0" stroke-width="0.6"/>
+    <line x1="12" y1="7" x2="16" y2="7" stroke="#9dcb8e" stroke-width="0.7"/>
+    <line x1="12" y1="10" x2="16" y2="10" stroke="#c5e8b0" stroke-width="0.6"/>
+  </svg>
+  <svg width="16" height="15" viewBox="0 0 16 15" fill="none">
+    <path d="M8 13 Q2 9 2 5 Q2 2 5 2 Q6.5 2 8 4 Q9.5 2 11 2 Q14 2 14 5 Q14 9 8 13Z"
+      stroke="#7ab87e" stroke-width="1.2" fill="rgba(197,232,176,0.4)"/>
+  </svg>
+  <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+    <path d="M14 9 Q14 14 9 14 Q4 14 4 9 Q4 4 9 4 Q7 6 7 9 Q7 12 9 12 Q12 12 14 9Z"
+      stroke="#7ab87e" stroke-width="1.2" fill="none"/>
+    <circle cx="13" cy="5" r="1.2" fill="#9dcb8e"/>
+  </svg>
+  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+    <path d="M3 2 Q10 0 17 2 L17 18 Q10 16 3 18 Z" stroke="#9dcb8e" stroke-width="1.2" fill="none"/>
+    <line x1="10" y1="1" x2="10" y2="17" stroke="#c5e8b0" stroke-width="0.7"/>
+  </svg>
+  <svg width="13" height="12" viewBox="0 0 13 12" fill="none">
+    <path d="M6.5 10.5 Q1 7 1 4 Q1 1.5 3.5 1.5 Q5 1.5 6.5 3 Q8 1.5 9.5 1.5 Q12 1.5 12 4 Q12 7 6.5 10.5Z"
+      stroke="#9dcb8e" stroke-width="1.1" fill="rgba(197,232,176,0.3)"/>
+  </svg>
+  <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+    <circle cx="9" cy="9" r="2.5" fill="rgba(197,232,176,0.5)" stroke="#7ab87e" stroke-width="0.8"/>
+    <ellipse cx="9" cy="4" rx="2" ry="3" fill="rgba(197,232,176,0.3)" stroke="#9dcb8e" stroke-width="0.8"/>
+    <ellipse cx="9" cy="14" rx="2" ry="3" fill="rgba(197,232,176,0.3)" stroke="#9dcb8e" stroke-width="0.8"/>
+    <ellipse cx="4" cy="9" rx="3" ry="2" fill="rgba(197,232,176,0.3)" stroke="#9dcb8e" stroke-width="0.8"/>
+    <ellipse cx="14" cy="9" rx="3" ry="2" fill="rgba(197,232,176,0.3)" stroke="#9dcb8e" stroke-width="0.8"/>
+  </svg>
+</div>
+
+<div class="deco-side deco-left">
+  <svg width="16" height="15" viewBox="0 0 16 15" fill="none">
+    <path d="M8 13 Q2 9 2 5 Q2 2 5 2 Q6.5 2 8 4 Q9.5 2 11 2 Q14 2 14 5 Q14 9 8 13Z"
+      stroke="#7ab87e" stroke-width="1.2" fill="rgba(197,232,176,0.4)"/>
+  </svg>
+  <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+    <path d="M4 2 Q11 0 18 2 L18 20 Q11 18 4 20 Z" stroke="#7ab87e" stroke-width="1.3" fill="none"/>
+    <line x1="11" y1="1" x2="11" y2="19" stroke="#c5e8b0" stroke-width="0.8"/>
+    <line x1="6" y1="7" x2="10" y2="7" stroke="#9dcb8e" stroke-width="0.7"/>
+    <line x1="12" y1="7" x2="16" y2="7" stroke="#9dcb8e" stroke-width="0.7"/>
+    <line x1="6" y1="10" x2="10" y2="10" stroke="#c5e8b0" stroke-width="0.6"/>
+    <line x1="12" y1="10" x2="16" y2="10" stroke="#c5e8b0" stroke-width="0.6"/>
+  </svg>
+  <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+    <path d="M14 9 Q14 14 9 14 Q4 14 4 9 Q4 4 9 4 Q7 6 7 9 Q7 12 9 12 Q12 12 14 9Z"
+      stroke="#9dcb8e" stroke-width="1.2" fill="none"/>
+    <circle cx="13" cy="5" r="1.2" fill="#9dcb8e"/>
+  </svg>
+  <svg width="13" height="12" viewBox="0 0 13 12" fill="none">
+    <path d="M6.5 10.5 Q1 7 1 4 Q1 1.5 3.5 1.5 Q5 1.5 6.5 3 Q8 1.5 9.5 1.5 Q12 1.5 12 4 Q12 7 6.5 10.5Z"
+      stroke="#9dcb8e" stroke-width="1.1" fill="rgba(197,232,176,0.3)"/>
+  </svg>
+  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+    <path d="M3 2 Q10 0 17 2 L17 18 Q10 16 3 18 Z" stroke="#9dcb8e" stroke-width="1.2" fill="none"/>
+    <line x1="10" y1="1" x2="10" y2="17" stroke="#c5e8b0" stroke-width="0.7"/>
+  </svg>
+  <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+    <circle cx="9" cy="9" r="2.5" fill="rgba(197,232,176,0.5)" stroke="#7ab87e" stroke-width="0.8"/>
+    <ellipse cx="9" cy="4" rx="2" ry="3" fill="rgba(197,232,176,0.3)" stroke="#c5e8b0" stroke-width="0.8"/>
+    <ellipse cx="9" cy="14" rx="2" ry="3" fill="rgba(197,232,176,0.3)" stroke="#c5e8b0" stroke-width="0.8"/>
+    <ellipse cx="4" cy="9" rx="3" ry="2" fill="rgba(197,232,176,0.3)" stroke="#c5e8b0" stroke-width="0.8"/>
+    <ellipse cx="14" cy="9" rx="3" ry="2" fill="rgba(197,232,176,0.3)" stroke="#c5e8b0" stroke-width="0.8"/>
+  </svg>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
